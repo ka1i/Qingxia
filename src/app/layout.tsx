@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ToolboxShell } from "@/components/toolbox/shell";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -36,13 +37,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "h-full",
         "antialiased",
         fontSans.variable,
-        "font-mono",
+        "font-sans",
         geistMono.variable,
         geistHeading.variable,
       )}
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider><ToolboxShell>{children}</ToolboxShell></ThemeProvider>
       </body>
     </html>
   );
