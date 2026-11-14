@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { getCategory, getTool, tools } from "@/lib/toolbox-data";
 import { FavoriteButton } from "@/components/toolbox/favorite-button";
 import { VisitRecorder } from "@/components/toolbox/visit-recorder";
+import { ToolContent } from "@/components/toolbox/tool-content";
 
 export function generateStaticParams() {
   return tools.map((tool) => ({ slug: tool.id }));
@@ -55,9 +56,7 @@ export default async function ToolPage({
           {tool.description}
         </p>
       </header>
-      <p className="mt-6 text-sm text-muted-foreground">
-        功能暂未实现
-      </p>
+      <ToolContent id={tool.id} />
     </article>
   );
 }

@@ -1,0 +1,20 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+
+const toolComponents: Partial<Record<string, ComponentType>> = {
+  base64: dynamic(() => import("@/tools/base64/tool"), {
+    ssr: false,
+    loading: () => <p role="status" className="text-sm text-muted-foreground">正在加载工具…</p>,
+  }),
+};
+
+export function ToolContent({ id }: { id: string }) {
+  const Tool = toolComponents[id];
+  return (
+    <div className="mt-6">
+      {Tool ? <Tool key={id} /> : <p className="text-sm text-muted-foreground">功能暂未实现</p>}
+    </div>
+  );
+}
