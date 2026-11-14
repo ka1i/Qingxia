@@ -8,6 +8,10 @@ const toolComponents: Partial<Record<string, ComponentType>> = {
     ssr: false,
     loading: () => <p role="status" className="text-sm text-muted-foreground">正在加载工具…</p>,
   }),
+  "url-encode": dynamic(() => import("@/tools/url-encode/tool"), {
+    ssr: false,
+    loading: () => <p role="status" className="text-sm text-muted-foreground">正在加载工具…</p>,
+  }),
 };
 
 export function ToolContent({ id }: { id: string }) {
