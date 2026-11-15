@@ -4,6 +4,10 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 const toolComponents: Partial<Record<string, ComponentType>> = {
+  "token-count": dynamic(() => import("@/tools/token-count/tool"), {
+    ssr: false,
+    loading: () => <p role="status" className="text-sm text-muted-foreground">正在加载工具…</p>,
+  }),
   base64: dynamic(() => import("@/tools/base64/tool"), {
     ssr: false,
     loading: () => <p role="status" className="text-sm text-muted-foreground">正在加载工具…</p>,
