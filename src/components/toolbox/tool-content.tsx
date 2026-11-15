@@ -4,6 +4,10 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 const toolComponents: Partial<Record<string, ComponentType>> = {
+  "drama-prompts": dynamic(() => import("@/tools/drama-prompts/tool"), {
+    ssr: false,
+    loading: () => <p role="status" className="text-sm text-muted-foreground">正在加载工具…</p>,
+  }),
   "prompt-library": dynamic(() => import("@/tools/prompt-library/tool"), {
     ssr: false,
     loading: () => <p role="status" className="text-sm text-muted-foreground">正在加载工具…</p>,

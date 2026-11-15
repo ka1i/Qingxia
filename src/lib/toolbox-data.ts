@@ -20,7 +20,7 @@ export const categories: ToolCategory[] = [
   {
     id: "ai",
     name: "AI 工具",
-    description: "提示词参考与文本 Token 分析",
+    description: "创作编排、提示词参考与文本 Token 分析",
     icon: "bot",
   },
   {
@@ -38,6 +38,15 @@ export const categories: ToolCategory[] = [
 ];
 
 const toolDefinitions: ToolboxTool[] = [
+  {
+    id: "drama-prompts",
+    name: "短剧提示词",
+    sortName: "duanjutishici",
+    description: "编排角色、场景、道具与分镜提示词，涵盖设定、动作、首尾帧和镜头接续",
+    categoryId: "ai",
+    keywords: ["短剧", "漫剧", "剧本", "分镜", "角色", "三视图", "提示词", "视频", "表情", "场景", "道具", "动作", "首尾帧", "镜头接续"],
+    icon: "clapperboard",
+  },
   {
     id: "base64",
     name: "Base64 编解码",

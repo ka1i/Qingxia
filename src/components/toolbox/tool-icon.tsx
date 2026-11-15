@@ -3,6 +3,7 @@ import {
   Binary,
   Bot,
   CodeXml,
+  Clapperboard,
   Hash,
   LibraryBig,
   Link,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 
 const icons: Record<string, LucideIcon> = {
+  clapperboard: Clapperboard,
   bot: Bot,
   arrows: ArrowLeftRight,
   palette: Palette,
